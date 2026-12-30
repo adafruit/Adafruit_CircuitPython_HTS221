@@ -191,17 +191,17 @@ class HTS221:
         self.calibrated_value_1 = self._t1_deg_c_x8_lsbyte
         self.calibrated_value_1 |= (t1_t0_msbs & 0b1100) << 6
 
-        self.calib_temp_value_0 >>= 3  # divide by 8 to remove x8
-        self.calibrated_value_1 >>= 3  # divide by 8 to remove x8
+        self.calib_temp_value_0 /= 8  # divide by 8 to remove x8
+        self.calibrated_value_1 /= 8  # divide by 8 to remove x8
 
         self.calib_temp_meas_0 = self._t0_out
         self.calib_temp_meas_1 = self._t1_out
 
         self.calib_hum_value_0 = self._h0_rh_x2
-        self.calib_hum_value_0 >>= 1  # divide by 2 to remove x2
+        self.calib_hum_value_0 /= 2  # divide by 2 to remove x2
 
         self.calib_hum_value_1 = self._h1_rh_x2
-        self.calib_hum_value_1 >>= 1  # divide by 2 to remove x2
+        self.calib_hum_value_1 /= 2  # divide by 2 to remove x2
 
         self.calib_hum_meas_0 = self._h0_t0_out
         self.calib_hum_meas_1 = self._h1_t0_out
